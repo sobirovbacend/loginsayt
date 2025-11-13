@@ -1,0 +1,89 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Shopping Cart</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <!-- O'z CSS -->
+    <link rel="stylesheet" href="{% static 'css/cart.css' %}">
+</head>
+<body>
+<div class="card">
+    <div class="row">
+        <!-- Chap tomon: Savatdagi mahsulotlar -->
+        <div class="col-md-8 cart">
+            <div class="title">
+                <div class="row">
+                    <div class="col"><h4><b>Shopping Cart</b></h4></div>
+                    <div class="col align-self-center text-right text-muted">{{ total_items }} items</div>
+                </div>
+            </div>
+
+            {% if cart_items %}
+            {% for item in cart_items %}
+            <div class="row border-top border-bottom py-2">
+                <div class="row main align-items-center w-100">
+                    <div class="col-2">
+                        <img class="img-fluid" src="{{ item.product.photo.url }}" alt="{{ item.product.title }}">
+                    </div>
+                    <div class="col">
+                        <div class="row text-muted">{{ item.product.category.title }}</div>
+                        <div class="row">{{ item.product.title }}</div>
+                    </div>
+                    <div class="col">
+                        <a href="{% url 'decrease_quantity' item.id %}">-</a>
+                        <span class="border px-2">{{ item.quantity }}</span>
+                        <a href="{% url 'increase_quantity' item.id %}">+</a>
+                    </div>
+                    <div class="col">
+                        ${{ item.total_price|floatformat:2 }}
+                        <a href="{% url 'remove_from_cart' item.id %}" class="text-danger">
+                            <span class="close">&#10005;</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+
+            <div class="mt-3">
+                <strong>Jami mahsulotlar soni:</strong> {{ total_quantity }} <br>
+                <strong>Umumiy narx:</strong> ${{ total_price|floatformat:2 }}
+            </div>
+            {% else %}
+            <div class="text-center text-muted my-5">Savatda hech qanday mahsulot yo‘q </div>
+            {% endif %}
+
+
+            <div class="back-to-shop mt-3">
+                <a href="{% url 'userPage' %}">&leftarrow;</a>
+                <span class="text-muted">Back to shop</span>
+            </div>
+        </div>
+
+        <!-- O'ng tomon: Summary -->
+        <div class="col-md-4 summary">
+            <div><h5><b>Summary</b></h5></div>
+            <hr>
+            <div class="row">
+                <div class="col" style="padding-left:0;">Narxi {{ total_items }}</div>
+                <div class="col text-right">${{ total_price }}</div>
+            </div>
+
+            <div class="row" style="border-top:1px solid rgba(0,0,0,.1); padding:2vh 0;">
+                <div class="col">Umumiy Narx</div>
+                <div class="col text-right">${{ total_price|floatformat:2 }}</div>
+            </div>
+
+            <button class="btn btn-primary w-100">Xarid Qilish</button>
+        </div>
+    </div>
+</div>
+</body>
+</html>
